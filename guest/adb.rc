@@ -1,0 +1,5 @@
+    setprop service.adb.tcp.port 5555
+    exec -- /system/bin/ip link set wlan0 up
+    exec -- /system/bin/ip addr replace 10.0.2.15/24 dev wlan0
+    exec -- /system/bin/ip route replace 10.0.2.2/32 dev wlan0 table local
+    start adbd
